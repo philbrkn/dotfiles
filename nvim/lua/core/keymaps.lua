@@ -82,3 +82,11 @@ end, { desc = 'Go to next diagnostic message' })
 
 vim.keymap.set('n', '<leader>d', vim.diagnostic.open_float, { desc = 'Open floating diagnostic message' })
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostics list' })
+
+-- for toggleterm
+-- toggle terminal
+vim.keymap.set('n', '<leader>tt', '<cmd>ToggleTerm<CR>', { desc = 'Toggle terminal' })
+-- run current python file
+vim.keymap.set('n', '<leader>r', '<cmd>w<CR><cmd>TermExec cmd="python %"<CR>', { desc = 'Run Python file' })
+-- exit terminal with esc
+vim.keymap.set('t', '<Esc>', [[<C-\><C-n>]], { desc = 'Exit terminal mode' }, opts)
