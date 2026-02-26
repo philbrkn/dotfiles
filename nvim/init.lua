@@ -23,6 +23,19 @@ rtp:prepend(lazypath)
 --  To update plugins you can run
 --    :Lazy update
 --
+--
+
+-- Spell check for Latex
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { 'tex', 'plaintex', 'latex' },
+  callback = function()
+    vim.opt_local.spell = true
+    vim.opt_local.spelllang = 'en_us'
+  end,
+})
+-- ignre all caps words
+vim.opt.spelloptions:append 'camel'
+
 -- NOTE: Here is where you install your plugins.
 require('lazy').setup {
   require 'plugins.neotree',
