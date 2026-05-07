@@ -1,0 +1,37 @@
+[/]
+custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/']
+
+[custom-keybindings/custom0]
+binding='<Alt>space'
+command='wofi --show drun'
+name='Wofi'
+
+[custom-keybindings/custom1]
+binding='<Super><Primary><Alt><Shift>h'
+command='nautilus'
+name='Hyper: Files'
+
+[custom-keybindings/custom2]
+binding='<Super><Primary><Alt><Shift>k'
+command='wezterm'
+name='Hyper: WezTerm'
+
+[custom-keybindings/custom3]
+binding='<Super><Primary><Alt><Shift>l'
+command='code'
+name='Hyper: VS Code'
+
+[custom-keybindings/custom4]
+binding='<Super><Primary><Alt><Shift>o'
+command='obsidian'
+name='Hyper: Obsidian'
+
+[custom-keybindings/custom5]
+binding='<Super><Primary><Alt><Shift>p'
+command='evince'
+name='Hyper: Document Viewer'
+
+[custom-keybindings/custom6]
+binding='<Primary>space'
+command='wofi --show drun'
+name='Wofi'

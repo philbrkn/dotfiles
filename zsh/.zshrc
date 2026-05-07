@@ -42,3 +42,4 @@ unset __conda_setup
 # <<< conda initialize <<<
 
 export OPENMC_CROSS_SECTIONS="$HOME/Documents/endf-b8.0-hdf5/endfb-viii.0-hdf5/cross_sections.xml"
+export PATH="$HOME/.local/bin:$PATH"
