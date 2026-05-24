@@ -1,7 +1,7 @@
 vim.o.hlsearch = false -- Set highlight on search
 vim.wo.number = true -- Make line numbers default
 vim.o.mouse = 'a' -- Enable mouse mode
-if vim.env.SSH_TTY then
+if vim.env.TMUX then
   vim.opt.clipboard:append 'unnamedplus'
   local function paste()
     return vim.split(vim.fn.getreg '', '\n')
