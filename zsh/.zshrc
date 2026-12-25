@@ -41,5 +41,15 @@ fi
 unset __conda_setup
 # <<< conda initialize <<<
 
-export OPENMC_CROSS_SECTIONS="$HOME/Documents/endf-b8.0-hdf5/endfb-viii.0-hdf5/cross_sections.xml"
+export OPENMC_CROSS_SECTIONS="$HOME/openmc_data/endfb-viii.1-hdf5/cross_sections.xml"
 export PATH="$HOME/.local/bin:$PATH"
+# MCNP 6.3.1 environment variables
+. "/home/philip/.config/mcnp/mcnp631.bash"
+
+function y() {
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd < "$tmp"
+  [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+  rm -f -- "$tmp"
+}

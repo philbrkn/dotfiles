@@ -193,6 +193,13 @@ return {
       --   },
       -- },
       ruff = {},
+      clangd = {
+        cmd = {
+          'clangd',
+          '--background-index',
+          '--query-driver=/home/philip/miniforge3/envs/n2n-env/bin/*',
+        },
+      },
       jsonls = {},
       sqlls = {},
       terraformls = {},
