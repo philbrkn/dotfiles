@@ -17,9 +17,9 @@ ZSH_HIGHLIGHT_STYLES[path_prefix]=none
 source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # eza library
-alias ls='eza --icons'
-alias ll='eza -la --icons'
-alias tree='eza --tree --icons'
+alias ls='eza --icons=always'
+alias ll='eza -la --icons=always'
+alias tree='eza --tree --icons=always'
 
 alias e='exit'
 
@@ -41,3 +41,11 @@ fi
 unset __conda_setup
 # <<< conda initialize <<<
 
+
+function y() {
+  local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+  yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd < "$tmp"
+  [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+  rm -f -- "$tmp"
+}

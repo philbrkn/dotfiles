@@ -23,6 +23,7 @@ return { -- Autocompletion
     'hrsh7th/cmp-nvim-lsp',
     'hrsh7th/cmp-buffer',
     'hrsh7th/cmp-path',
+    'micangl/cmp-vimtex',
 
     -- Adds a number of user-friendly snippets
     'rafamadriz/friendly-snippets',
@@ -119,10 +120,19 @@ return { -- Autocompletion
         end, { 'i', 's' }),
       },
       sources = {
+        { name = 'vimtex' },
         { name = 'nvim_lsp' },
         { name = 'luasnip' },
         { name = 'buffer' },
-        { name = 'path' },
+        {
+          name = 'path',
+          option = {
+            -- Forces path completion to start from the folder containing the open .tex file
+            get_cwd = function()
+              return vim.fn.expand '%:p:h'
+            end,
+          },
+        },
       },
       formatting = {
         fields = { 'kind', 'abbr', 'menu' },
@@ -135,6 +145,7 @@ return { -- Autocompletion
             luasnip = '[Snippet]',
             buffer = '[Buffer]',
             path = '[Path]',
+            vimtex = '[VimTeX]',
           })[entry.source.name]
           return vim_item
         end,
